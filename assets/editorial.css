@@ -168,3 +168,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
 
+
+.ed-news-row.ed-news-row-text { grid-template-columns: 104px minmax(0, 1fr) 22px; }
+@media (max-width: 1050px) {
+  .ed-news-row.ed-news-row-text { grid-template-columns: 82px minmax(0, 1fr) 18px; }
+}
+@media (max-width: 580px) {
+  .ed-news-row.ed-news-row-text { grid-template-columns: minmax(0, 1fr) 15px; }
+  .ed-news-row-text .ed-row-copy, .ed-news-row-text .ed-row-date { grid-column: 1; }
+  .ed-news-row-text .ed-row-arrow { grid-column: 2; }
+}
