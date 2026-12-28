@@ -1,0 +1,99 @@
+name: TechConsulting GSC connection test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository_id == '1380696011' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Obtain short-lived read-only Search Console token
+        id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/33049226563/locations/global/workloadIdentityPools/techconsulting-github/providers/github
+          service_account: techconsulting-gsc@techconsulting-reporting.iam.gserviceaccount.com
+          project_id: techconsulting-reporting
+          token_format: access_token
+          access_token_lifetime: 600s
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Test the property, search analytics and indexed URL inspection
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from zoneinfo import ZoneInfo
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect())
+          token = os.environ.get("GSC_ACCESS_TOKEN")
+          if not token:
+              raise SystemExit("Missing short-lived access token")
+
+          site = "sc-domain:techconsulting.online"
+          base = "https://www.googleapis.com/webmasters/v3/sites/" + urllib.parse.quote(site, safe="")
+          today = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+          end = today - dt.timedelta(days=3)
+          start = end - dt.timedelta(days=6)
+
+          def check(label, url, payload, valid):
+              request = urllib.request.Request(
+                  url,
+                  data=None if payload is None else json.dumps(payload).encode("utf-8"),
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                  method="GET" if payload is None else "POST",
+              )
+              try:
+                  with opener.open(request, timeout=20) as response:
+                      result = json.load(response)
+                      if response.status != 200 or not valid(result):
+                          print(label + ": FAIL (unexpected response)")
+                          return False
+                      print(label + ": PASS (HTTP 200)")
+                      return True
+              except urllib.error.HTTPError as exc:
+                  print(f"{label}: FAIL (HTTP {exc.code})")
+              except (OSError, ValueError, TypeError):
+                  print(label + ": FAIL (network or response format)")
+              return False
+
+          checks = [
+              check("Property access", base, None, lambda r: isinstance(r, dict) and r.get("siteUrl") == site),
+              check("Search analytics", base + "/searchAnalytics/query",
+                    {"startDate": start.isoformat(), "endDate": end.isoformat(), "type": "web",
+                     "dataState": "final", "rowLimit": 1},
+                    lambda r: isinstance(r, dict) and isinstance(r.get("rows", []), list)),
+          ]
+          for label, page in [
+              ("Homepage index inspection", "https://techconsulting.online/"),
+              ("Comparison index inspection", "https://techconsulting.online/syllaby-vs-invideo"),
+          ]:
+              checks.append(check(label, "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                                  {"inspectionUrl": page, "siteUrl": site, "languageCode": "en-US"},
+                                  lambda r: isinstance(r, dict) and isinstance(r.get("inspectionResult"), dict)))
+
+          if not all(checks):
+              raise SystemExit("Read-only connection test failed")
+          print("All four read-only checks passed. No search metrics or inspection results were written to logs.")
+          PY
