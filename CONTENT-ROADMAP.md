@@ -1,63 +1,50 @@
-# TechConsulting content roadmap
+# TechConsulting editorial and growth roadmap
 
-## The ten-page launch
+Approved December 29, 2026. First campaign: December 29–February 26 (60 complete GA4 property days). The initial target is 500 genuine tracked page views, not guaranteed sales.
 
-| Page | Role | Next content to add |
+## Audience and positioning
+
+Help creators, freelancers and small businesses choose AI and SaaS tools and put them to work. Cover real decisions and tasks, not general technology headlines. Preserve the existing static design and canonical URLs.
+
+| Share of planned editorial work | Content type | Purpose |
 |---|---|---|
-| index.html | Homepage | Feature the strongest verified update, comparison, and guide |
-| updates.html | News desk | Sourced announcements with date and practical implications |
-| tools.html | Searchable directory | Provider records by task, audience, and verified access |
-| comparisons.html | Decision guides | Tested comparisons for a specific task and budget |
-| guides.html | Practical learning | Complete walkthroughs with requirements and steps |
-| opportunities.html | Startup support | Verified programmes, eligibility, conditions, and application links |
-| pakistan.html | Local context | Availability, payment, cost, and eligibility checks |
-| about.html | Purpose and trust | Confirm the publisher identity and editorial approach |
-| contact.html | Corrections and enquiries | Add a real contact channel |
-| policies.html | Site policies | Review against the services actually used |
+| 50% | Evergreen tutorials, workflows and troubleshooting | Solve specific tasks; earn steady search traffic |
+| 30% | Comparisons, alternatives, pricing and buying guides | Help readers evaluate software before subscribing |
+| 20% | Relevant product launches, features and pricing changes | Explain practical implications; link to durable guides |
 
-## Homepage skeleton
+These are planning proportions, not publishing quotas. Do not publish filler to hit a percentage.
 
-Top: main navigation, existing animated hero, Explore Tools and Read Guides actions.
+## Site structure
 
-Middle: updates/tools/guides entry points, followed by starting points for beginners, developers, and founders. Once real articles exist, feature them here with clear titles and dates instead of claiming a large publication history.
+| Navigation | Existing canonical path | Role |
+|---|---|---|
+| AI Creation | /content-creation | Video creation, planning, writing and editing workflows |
+| SaaS & Automation | /saas-distribution | Business workflows, CRM, cost controls, small-team software |
+| Comparisons | /comparisons | Buying decisions, fit, plan limits, alternatives |
+| Updates | /tech-news | Relevant dated AI and SaaS news and pricing analysis |
+| Free Tools | /free-tools | Existing first-party cost calculator; related tools and worksheets |
 
-Bottom: Pakistan hub, editorial approach, and footer links to About, Contact, and Policies.
+Home: reader pathways and evergreen guidance first, comparisons next, then useful tools and relevant updates. Search remains functional but is not an index target.
 
-## Topic selection
+## Content inventory decisions
 
-Choose topics that answer a concrete reader question. Prioritise usefulness, original-source evidence, relevance to the audience, and the ability to keep changing details up to date. Affiliate availability should not decide the recommendation.
+- Keep the five Syllaby workflows and Syllaby vs Invideo comparison, writing guides, SaaS buying guides, automated lead follow-up, invoices, onboarding, subscription audit, ROI, CRM and remote-work tools. Connect related pages with context-specific links.
+- Keep AI product update stories on FLUX, Amazon Bedrock Gateway, Gemini video and ChatGPT Images, plus relevant SaaS pricing analysis. Retain original dates and verify claims before promoting them as current.
+- Retire seven off-focus stories from active discovery (home, lists, internal search and sitemap): France freezer incident, Amadeus breach, Iris Plaza breach, UBL UAE banking restrictions, DeepMind RSA, SonicWall and WordPress vulnerability reports. Preserve their original URLs and dated content with an archive notice and noindex so old links do not break. No unrelated redirect or permanent deletion.
+- Remove seven identical repeated AI Creation search cards; retain distinct directory entries and their links.
 
-Example topic briefs, not current claims:
-- Which AI assistant suits a beginner's writing workflow?
-- What should a developer compare before buying an AI coding subscription?
-- What is the total first-term and renewal cost of a VPS?
-- Does a startup offer provide cash, credits, or a discount, and are Pakistani applicants eligible?
+## 60-day delivery sequence
 
-Do not publish a “cheapest” claim without a defined comparison set, billing period, checked prices, and relevant limitations.
+1. Days 1–7: inspect canonical URLs and indexing, fix navigation/content discovery, validate published sitemap, and document baseline. Do not bulk-publish or repeatedly request indexing.
+2. Days 8–15: verify intent and competition around specific video creation, CRM and workflow questions; improve existing Syllaby and adjacent guide pages, backed by primary documentation or actual trial evidence. Report first results and next actions.
+3. Days 16–30: expand only the strongest evidenced clusters. Check current product terms, pricing, trial limits and sources. Build one differentiated comparison or useful workflow asset at a time.
+4. Days 31–45: evaluate seven- and 28-day search trends, referral clicks, and actual engagement; improve promising landing pages. Retire or combine further pages only with evidence and a safe URL plan.
+5. Days 46–60: repeat proven patterns, check paid/referral conversion data where access exists, and report the campaign outcome after data finalizes.
 
-## Article skeleton
+## Selection, evidence and measurement
 
-1. Title that names the reader's question.
-2. Author, published date, and updated date.
-3. Short answer and intended audience.
-4. Evidence: original sources, tested method, or clearly identified documentation research.
-5. Main explanation, comparison, or numbered walkthrough.
-6. Cost, limits, regional access, and prerequisites where relevant.
-7. Alternatives and situations where the product is unsuitable.
-8. Official next-step links; disclose any affiliate links beside the relevant recommendation.
-9. Source list and correction information.
-
-Separate article pages will add to the current ten-page count. Until then, publish entries inside the relevant category page. Never reuse a demo subscription confirmation or fabricated review score.
-
-## Delivery sequence
-
-1. Review the current visual skeleton and ten linked pages.
-2. Configure contact details and confirm policies.
-3. Draft and verify one update, one comparison, and one practical guide.
-4. Upload the site files to GitHub and create a Cloudflare Pages project with Git integration.
-5. Verify the preview, then connect the existing domain.
-6. Add eligible affiliate links and keep time-sensitive articles reviewed.
-
-## Visual system
-
-Shared dark palette with blue, teal, and purple accents; particle network; floating orbs; circular rings; sliding headings; scroll reveals; CTA sheen and hover feedback. Respect reduced-motion preferences. Keep article paragraphs readable and motion away from the main reading column.
+- Research specific problems, commercial intent, competition, and overlap with existing URLs. Compare search results against official product documentation. Avoid invented query volumes and unsupported prices or savings.
+- Use short direct answers, actionable steps, practical examples, dated primary sources, clear trade-offs, and screenshots or results from genuine documented tests where feasible. Label documentation-based comparisons accurately; never invent firsthand testing.
+- Syllaby is the existing disclosed affiliate program. Evaluate additional programs (e.g. Make and Invideo) for genuine fit, program eligibility, payment availability and terms before joining. Do not insert unapproved referral links, promise earnings or rank based on commission. Preserve sponsored link attributes and disclosures.
+- Check GSC and Bing for indexing, impressions, clicks, CTR and positions; GA4 for genuine consented traffic and relevant referrals. Distinguish search clicks, page views, affiliate outbound clicks and paid conversions. Compare like-for-like finalized windows; never pad visits.
+- Monitor routinely, review strategy weekly and provide a concise report every 15 days. Use the existing separate TechConsulting growth tracker. Publish reviewed batches through GitHub and Cloudflare, then verify live behavior; no unrelated infrastructure changes.
