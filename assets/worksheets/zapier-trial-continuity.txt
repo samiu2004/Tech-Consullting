@@ -1,0 +1,12 @@
+ZAPIER FREE TRIAL CONTINUITY | TechConsulting
+Account-specific review only; source docs checked 30 Dec 2026.
+Trial (promotion or another trial): ___  Actual end date: ___
+Billing outcome shown in account: ___  Task allowance/usage: ___
+Workflow name: ___  Owner: ___  Critical? ___
+Trigger: ___  Actions: ___  Premium apps/code-backed steps: ___
+Required fields: ___  Last successful run: ___
+Fallback if workflow stops: ___  Authorization to move data: ___
+Test ID: TEST-TC-001 (fictional; isolated destination; no live contact)
+One expected record? ___  Fields correct? ___  Duplicate handled? ___
+Credit/task use: ___  No real email or charge: ___
+Check first working day after cutover; reconcile source records to destination.

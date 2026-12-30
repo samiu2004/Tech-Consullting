@@ -1,0 +1,10 @@
+AUTOMATION CREDIT BUDGET | TechConsulting
+Planning worksheet, not measured usage.
+
+Workflow: ___
+Expected monthly incoming records: ___
+Zapier: billable successful actions/record ___ x records ___ = estimated tasks ___
+Make: nonempty Watch New Rows trigger checks ___ + standard action modules per record ___ x records ___ = estimated credits ___
+Other scenarios, premium app/plan gates, AI usage, retries and extra charges: ___
+Confirm real account allowance, pricing currency/term, remaining credits and scheduling interval.
+Pilot only with fictional data and isolated destinations. Record actual consumption and test duplicate/missing input and retry recovery.
